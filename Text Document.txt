@@ -1,0 +1,74 @@
+using System;
+using System.Text;
+
+class Program
+{
+    static void Main()
+    {
+        // Чтобы в консоли отображался русский текст
+        Console.OutputEncoding = Encoding.UTF8;
+        
+        // Первая задача: степень числа
+        Console.WriteLine("Первая задача: вычислить a^n");
+        
+        Console.Write("Введите число a: ");
+        int a = Convert.ToInt32(Console.ReadLine());
+        
+        Console.Write("Введите степень n: ");
+        int n = Convert.ToInt32(Console.ReadLine());
+        
+        long result = 1;
+        for (int index = 0; index < n; ++index)
+        {
+            result = result * a;
+        }
+        
+        Console.WriteLine($"{a} в степени {n} = {result}");
+        Console.WriteLine();
+        
+        // Вторая задача: преобразование числа
+        Console.WriteLine("Вторая задача: преобразование числа x");
+        
+        Console.Write("Введите число x (не меньше 100): ");
+        int x = Convert.ToInt32(Console.ReadLine());
+        
+        if (x < 100)
+        {
+            Console.WriteLine("Число должно быть не меньше 100!");
+        }
+        else
+        {
+            // Превращаем число в строку, чтобы работать с цифрами
+            string xText = x.ToString();
+            
+            // Вторая цифра - это второй символ в строке
+            char secondChar = xText[1];
+            
+            // Убираем вторую цифру
+            string withoutSecond = "";
+            for (int index = 0; index < xText.Length; ++index)
+            {
+                if (index != 1) // пропускаем вторую цифру
+                {
+                    withoutSecond += xText[index];
+                }
+            }
+            
+            // Добавляем вторую цифру в конец
+            string finalText = withoutSecond + secondChar;
+            int nResult = Convert.ToInt32(finalText);
+            
+            Console.WriteLine($"Результат: {nResult}");
+            
+            // Проверка для примера из задания
+            if (x == 121111)
+            {
+                Console.WriteLine("(Проверка: для 121111 должно быть 111112)");
+            }
+        }
+        
+        Console.WriteLine();
+        Console.WriteLine("Нажмите Enter чтобы закрыть...");
+        Console.ReadLine();
+    }
+}
